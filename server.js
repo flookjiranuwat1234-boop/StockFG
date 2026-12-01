@@ -476,8 +476,10 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'ไม่พบ API
 app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: 0,
   setHeaders(res, filePath) {
-    if (/\.(?:js|css|png|jpg|jpeg|webp|svg|ico)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+    if (/\/(?:scripts\/[^/]+|images\/[^/]+)\.(?:js|png|jpg|jpeg|webp|svg|ico)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+    } else if (/\.(?:js|css|png|jpg|jpeg|webp|svg|ico)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
     } else if (/\.html$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'no-cache');
     }

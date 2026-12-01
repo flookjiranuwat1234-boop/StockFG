@@ -1033,6 +1033,11 @@
       overflow: auto
     }
 
+    .dataCard {
+      content-visibility: auto;
+      contain-intrinsic-size: 52px
+    }
+
     table {
       min-width: 620px
     }
@@ -2419,7 +2424,7 @@
       document.querySelectorAll('th[data-k]').forEach(th => th.setAttribute('aria-sort', th.dataset.k === sk ? (sd > 0 ? 'ascending' : 'descending') : 'none'));
       $('selBar').hidden = !sel.size; $('selN').textContent = `เลือกแล้ว ${sel.size} รายการ`; $('bDelDemo').hidden = !items.some(i => i.demo);
       loadImages(rows.map(i => (i.imgs || [])[0]).filter(Boolean))
-        .then(changed => { if (changed) render() })
+        .then(changed => { if (changed) requestAnimationFrame(render) })
         .catch(e => { if (e.message !== 'auth') toast('โหลดรูปสินค้าไม่สำเร็จ: ' + e.message, 1) });
       renderExtras();
     }
@@ -3106,7 +3111,7 @@
         const me = await api('/me'); ME = me.name; ME_ID = me.id; ME_ROLE = me.role;
         $('who').textContent = me.name; $('bUsers').hidden = ME_ROLE !== 'super_admin';
         $('publishOption').hidden = ME_ROLE !== 'super_admin'; db = true; await pull(true); openLinkedProduct();
-        if (!pollOn) { pollOn = true; setInterval(poll, 15000) }
+        if (!pollOn) { pollOn = true; setInterval(poll, 30000) }
       }
       catch (e) { if (e.message !== 'auth') toast('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้: ' + e.message, 1) }
     }
