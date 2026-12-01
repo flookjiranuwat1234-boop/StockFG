@@ -312,6 +312,7 @@ app.get('/api/storefront', h(async (req, res) => {
   }));
   const categories = [...new Set(products.map(product => product.cat).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, 'th'));
+  res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=300');
   res.json({
     products,
     categories,
@@ -331,6 +332,7 @@ app.get('/api/storefront/images/:id', h(async (req, res) => {
        WHERE p.published=true AND p.demo=false AND p.imgs @> ARRAY[$1]::text[]
      )`, [id]);
   if (!rows.length) throw fail(404, 'ไม่พบรูปภาพ');
+  res.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
   res.json({ data: rows[0].data });
 }));
 

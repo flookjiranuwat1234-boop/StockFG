@@ -7,16 +7,6 @@
   <meta name="theme-color" content="#e8f0e9">
   <title>สินค้าและข่าวสาร | Food Gallery</title>
   <meta name="description" content="เลือกชมสินค้าใหม่ กิจกรรม และโปรโมชั่นจาก Food Gallery">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload"
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" as="style">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet">
-  </noscript>
   <style>
     :root {
       --ink: #203b38;
@@ -26,7 +16,7 @@
       --blue-soft: #e0f3ff;
       --page: #f8f7f1;
       --line: #e4e6dc;
-      font-family: "Noto Sans Thai", sans-serif;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Thai", Arial, sans-serif;
       color: var(--ink);
       background: var(--page);
       font-synthesis: none;
@@ -2320,15 +2310,15 @@
     <div class="introStage">
       <div class="introHalo" aria-hidden="true"></div>
       <div class="introFoodCard introFoodSeafood" aria-hidden="true">
-        <img src="images/category-seafood.jpg" alt="">
+        <img src="images/category-seafood.jpg" alt="" width="280" height="280" fetchpriority="high" decoding="async">
         <span data-i18n="seafood">อาหารทะเล</span>
       </div>
       <div class="introFoodCard introFoodProduce" aria-hidden="true">
-        <img src="images/category-produce.jpg" alt="">
+        <img src="images/category-produce.jpg" alt="" width="360" height="360" fetchpriority="high" decoding="async">
         <span data-i18n="produce">ผักและผลไม้</span>
       </div>
       <div class="introFoodCard introFoodBakery" aria-hidden="true">
-        <img src="images/category-bakery.jpg" alt="">
+        <img src="images/category-bakery.jpg" alt="" width="320" height="280" fetchpriority="high" decoding="async">
         <span data-i18n="bakery">ผลิตภัณฑ์ขนมอบ</span>
       </div>
       <div class="introRevealCard">
@@ -2449,13 +2439,13 @@
                 data-i18n="heroAbout">รู้จักเรา</a></div>
           </div>
           <div class="heroVisual" role="group" aria-label="หมวดหมู่อาหาร" data-i18n-aria-label="heroVisual">
-            <div class="heroPhoto heroPhotoMain"><img data-src="images/category-produce.jpg" alt="ผักและผลไม้"
-                data-i18n-alt="produce" fetchpriority="high"><span aria-hidden="true"
+            <div class="heroPhoto heroPhotoMain"><img src="images/category-produce.jpg" alt="ผักและผลไม้"
+                data-i18n-alt="produce" width="360" height="360" fetchpriority="high" decoding="async"><span aria-hidden="true"
                 data-i18n="produce">ผักและผลไม้</span></div>
-            <div class="heroPhoto heroPhotoTop"><img data-src="images/category-seafood.jpg" alt="อาหารทะเล"
-                data-i18n-alt="seafood"><span aria-hidden="true" data-i18n="seafood">อาหารทะเล</span></div>
-            <div class="heroPhoto heroPhotoBottom"><img data-src="images/category-bakery.jpg" alt="ผลิตภัณฑ์ขนมอบ"
-                data-i18n-alt="bakery"><span aria-hidden="true" data-i18n="bakery">ผลิตภัณฑ์ขนมอบ</span></div>
+            <div class="heroPhoto heroPhotoTop"><img src="images/category-seafood.jpg" alt="อาหารทะเล"
+                data-i18n-alt="seafood" width="280" height="280" decoding="async"><span aria-hidden="true" data-i18n="seafood">อาหารทะเล</span></div>
+            <div class="heroPhoto heroPhotoBottom"><img src="images/category-bakery.jpg" alt="ผลิตภัณฑ์ขนมอบ"
+                data-i18n-alt="bakery" width="320" height="280" decoding="async"><span aria-hidden="true" data-i18n="bakery">ผลิตภัณฑ์ขนมอบ</span></div>
           </div>
         </div>
       </div>
@@ -2982,9 +2972,6 @@
       }
       $('productsTitle').textContent = page === 'category' ? (categoryName || translate('categoryPageTitle')) : translate('productsTitle');
       $('productsDescription').textContent = page === 'category' ? translate('categoryPageDescription') : translate('productsDescription');
-      if (page === 'home') {
-        document.querySelectorAll('.heroVisual img[data-src]:not([src])').forEach(image => { image.src = image.dataset.src });
-      }
       if (page === 'home' || page === 'products') {
         document.querySelectorAll('.categoryTag img[data-src]:not([src])').forEach(image => { image.src = image.dataset.src });
       }
