@@ -2,6 +2,7 @@
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
+const compression = require('compression');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
@@ -31,6 +32,7 @@ const googleOAuth = googleOAuthValues.every(Boolean)
 const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
+app.use(compression({ threshold: 1024 }));
 app.use((req, res, next) => {
   res.set({
     'X-Content-Type-Options': 'nosniff',
