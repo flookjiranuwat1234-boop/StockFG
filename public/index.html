@@ -4,16 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ระบบจัดการสต็อกสินค้า รับเข้า เบิกออก ค้นหา และติดตามสินค้าได้หลายคน">
+  <meta name="theme-color" content="#0878be">
   <title>คลังสินค้า: เก็บและส่งออกข้อมูล</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap"
-    as="style">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet"
-    media="print" onload="this.onload=null;this.media='all'">
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
-  </noscript>
   <script>
     try { const t = localStorage.getItem('stock_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch (e) { }
   </script>
@@ -79,7 +72,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--tx);
-      font: 16px/1.6 "Noto Sans Thai", "Sarabun", system-ui, sans-serif
+      font: 16px/1.6 "Noto Sans Thai", "Sarabun", "Segoe UI", Tahoma, Arial, sans-serif
     }
 
     main {
@@ -2560,7 +2553,7 @@
     };
     function thumb(i) {
       const ids = i.imgs || [], first = ids.find(k => imgCache.has(k)); if (!first) return '';
-      return `<button class="th" data-gal="${esc(i.id)}" aria-label="ดูรูปทั้งหมดของ ${esc(i.name)}"><img src="${esc(imgCache.get(first))}" alt="">${ids.length > 1 ? `<b>${ids.length}</b>` : ''}</button>`
+      return `<button class="th" data-gal="${esc(i.id)}" aria-label="ดูรูปทั้งหมดของ ${esc(i.name)}"><img src="${esc(imgCache.get(first))}" alt="" loading="lazy" decoding="async" width="72" height="72">${ids.length > 1 ? `<b>${ids.length}</b>` : ''}</button>`
     }
     let gIds = [], gI = 0;
     function gShow(n) {
@@ -2842,7 +2835,12 @@
     $('tb').addEventListener('change', e => { const id = e.target.dataset.sel; if (!id) return; e.target.checked ? sel.add(id) : sel.delete(id); render() });
     $('all').onchange = e => { const r = view().slice((pg - 1) * 10, pg * 10); r.forEach(i => e.target.checked ? sel.add(i.id) : sel.delete(i.id)); render() };
     document.querySelectorAll('th[data-k]').forEach(th => { th.tabIndex = 0; const go = () => { const k = th.dataset.k; sd = sk === k ? -sd : 1; sk = k; render() }; th.onclick = go; th.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } } });
-    $('q').oninput = e => { q = e.target.value.trim(); pg = 1; render() };
+    let searchTimer = 0;
+    $('q').oninput = e => {
+      const value = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { q = value.trim(); pg = 1; render() }, 120);
+    };
     $('pp').onclick = () => { pg--; render() }; $('pn').onclick = () => { pg++; render() };
     $('bAdd').onclick = () => openForm();
     function delItems(ids) {

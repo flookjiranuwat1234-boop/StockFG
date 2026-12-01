@@ -473,7 +473,16 @@ app.post('/api/images/delete', auth, h(async (req, res) => {
 app.post('/api/images/clear', auth, h(async (req, res) => { await pool.query('DELETE FROM images'); res.json({ ok: true }); }));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'ไม่พบ API นี้' }));
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: 0 }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: 0,
+  setHeaders(res, filePath) {
+    if (/\.(?:js|css|png|jpg|jpeg|webp|svg|ico)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    } else if (/\.html$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  },
+}));
 app.use((err, req, res, next) => {
   if (err.type === 'entity.too.large') return res.status(413).json({ error: 'ข้อมูลใหญ่เกินไป' });
   if (req.path === '/auth/google/callback' && err.code === '23505' && err.constraint === 'users_google_sub_uq') return googleLoginFailure(res, req.cookies.google_oauth_product);
