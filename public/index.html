@@ -660,6 +660,7 @@
 
     .chips button {
       min-height: 36px;
+      min-width: 112px;
       padding: 2px 14px;
       border-radius: 18px
     }
@@ -959,7 +960,8 @@
 
     .cards {
       gap: 12px;
-      margin-bottom: 16px
+      margin-bottom: 16px;
+      min-height: 92px
     }
 
     .cd {
@@ -1044,7 +1046,24 @@
     }
 
     .tw {
-      overflow: auto
+      overflow: auto;
+      min-height: 620px
+    }
+
+    tr.loadingRow {
+      height: 76px
+    }
+
+    tr.loadingRow td {
+      border-bottom: 1px solid var(--bd)
+    }
+
+    .loadingBlock {
+      display: block;
+      height: 18px;
+      width: 70%;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--bd) 55%, var(--card))
     }
 
     .dataCard {
@@ -1312,7 +1331,8 @@
 
     .brand .stat {
       font-size: .9rem;
-      line-height: 1.4
+      line-height: 1.4;
+      min-height: 2.8em
     }
 
     .acts {
@@ -1353,6 +1373,7 @@
       align-items: center;
       gap: 8px;
       min-height: 44px;
+      width: 210px;
       padding: 4px 4px 4px 14px;
       border: 1px solid var(--bd);
       border-radius: 999px;
@@ -1369,7 +1390,8 @@
       color: var(--tx);
       font-weight: 600;
       font-size: .95rem;
-      max-width: 12em;
+      width: 7em;
+      max-width: 7em;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap
@@ -1808,6 +1830,13 @@
     }
 
     @media(max-width:640px) {
+      .cards {
+        min-height: 80px
+      }
+
+      .tw {
+        min-height: 900px
+      }
 
       .tb1 #catF,
       .tb1 #sortSel {
@@ -2050,7 +2079,7 @@
           </svg></span>
         <div>
           <h1>คลังสินค้า</h1>
-          <div class="stat" id="stat"></div>
+          <div class="stat" id="stat">กำลังตรวจสอบข้อมูลที่เก็บในฐานข้อมูลกลาง</div>
         </div>
       </div>
       <div class="bar acts" style="margin:0">
@@ -2071,7 +2100,12 @@
       </div>
     </div>
 
-    <div class="cards" id="cards"></div>
+    <div class="cards" id="cards" aria-busy="true">
+      <div class="cd"><small>สินค้าทั้งหมด</small><b>- รายการ</b></div>
+      <div class="cd"><small>เคลื่อนไหววันนี้</small><b>- ครั้ง</b></div>
+      <div class="cd"><small>ใกล้หมด</small><b>-</b></div>
+      <div class="cd"><small>หมดแล้ว</small><b>-</b></div>
+    </div>
 
     <section class="card toolbar" aria-label="ค้นหา กรอง และส่งออก">
       <div class="tb1">
@@ -2128,7 +2162,10 @@
         <div class="pager"><span id="pinfo" class="note"></span><span><button id="pp">ก่อนหน้า</button> <button
               id="pn">ถัดไป</button></span></div>
       </div>
-      <aside class="card" id="side" aria-label="สินค้าที่ต้องสั่งเพิ่ม"></aside>
+      <aside class="card" id="side" aria-label="สินค้าที่ต้องสั่งเพิ่ม" aria-busy="true">
+        <h2>ต้องสั่งเพิ่ม (-)</h2>
+        <p class="note">กำลังโหลดข้อมูล...</p>
+      </aside>
     </div>
 
     <details class="card dataCard" id="dData">
@@ -2422,13 +2459,17 @@
       const r = view(), per = 10, pages = Math.max(1, Math.ceil(r.length / per));
       if (pg > pages) pg = pages;
       const rows = r.slice((pg - 1) * per, pg * per);
-      $('tb').innerHTML = rows.length ? rows.map(i => `<tr>
+      if (db === null && !items.length) {
+        $('tb').innerHTML = Array.from({ length: 10 }, () => '<tr class="loadingRow"><td><span class="loadingBlock"></span></td><td><span class="loadingBlock"></span></td><td><span class="loadingBlock"></span></td><td><span class="loadingBlock"></span></td><td><span class="loadingBlock"></span></td></tr>').join('');
+      } else {
+        $('tb').innerHTML = rows.length ? rows.map(i => `<tr>
     <td><input type="checkbox" data-sel="${esc(i.id)}" ${sel.has(i.id) ? 'checked' : ''} aria-label="เลือก ${esc(i.name)}"></td>
     <td>${esc(i.sku)}</td>
     <td><div class="pn">${thumb(i)}<div><button class="productName" data-detail="${esc(i.id)}" title="คลิกเพื่อดูรายละเอียด">${esc(i.name)}</button><div class="sub">${esc(i.cat)}${i.cat && i.loc ? ' / ' : ''}${esc(i.loc)}</div></div></div></td>
     <td class="n"><b class="qn">${i.qty.toLocaleString('th-TH')}</b> <span class="sub">${esc(i.unit)}</span>${i.qty === 0 ? ' <span class="low out">หมด</span>' : isLow(i) ? ' <span class="low">ใกล้หมด</span>' : ''}</td>
     <td class="act"><button class="pr" data-adj="${esc(i.id)}">รับ/เบิก</button><button data-qr="${esc(i.id)}">QR</button><button data-ed="${esc(i.id)}">แก้ไข</button><button class="dg" data-del="${esc(i.id)}">ลบ</button></td></tr>`).join('')
         : `<tr><td colspan="6" class="empty">${items.length ? 'ไม่พบรายการตามที่ค้นหาหรือกรอง ลองเปลี่ยนคำค้นหรือตัวกรอง' : 'ยังไม่มีข้อมูล กด “เพิ่มสินค้า” หรือเปิดส่วน “นำเข้า สำรอง และข้อมูลตัวอย่าง” ด้านล่างเพื่อนำเข้า CSV / โหลดตัวอย่าง'}</td></tr>`;
+      }
       const emptyCell = $('tb').querySelector('td.empty'); if (emptyCell) emptyCell.colSpan = 5;
       $('pinfo').textContent = `หน้า ${pg}/${pages} (${r.length} รายการ)`;
       { const so = $('sortSel'); if (so) so.value = sk + ':' + sd }
@@ -2947,6 +2988,8 @@
       const nf = v => v.toLocaleString('th-TH');
       const mv = log.filter(isMove).length;
       const low = items.filter(i => isLow(i) && i.qty > 0).length, out = items.filter(i => i.qty === 0).length;
+      $('cards').setAttribute('aria-busy', 'false');
+      $('side').setAttribute('aria-busy', 'false');
       const card = (l, v, cls, f) => {
         const t = f ? 'button' : 'div';
         return `<${t}${f ? ` data-flt="${f}"` : ''} class="cd ${cls}${f && flt === f ? ' on' : ''}"><small>${l}</small><b>${v}</b></${t}>`
