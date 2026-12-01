@@ -467,7 +467,8 @@
       height: 52px;
       position: relative;
       flex: none;
-      overflow: visible
+      overflow: visible;
+      background: transparent
     }
 
     .th img {
@@ -476,6 +477,15 @@
       object-fit: cover;
       border-radius: 6px;
       display: block
+    }
+
+    .thPlaceholder {
+      width: 52px;
+      height: 52px;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--bd) 28%, var(--card))
     }
 
     .th b {
@@ -664,6 +674,10 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px
+    }
+
+    #side {
+      min-height: 220px
     }
 
     .col {
@@ -2424,7 +2438,15 @@
       document.querySelectorAll('th[data-k]').forEach(th => th.setAttribute('aria-sort', th.dataset.k === sk ? (sd > 0 ? 'ascending' : 'descending') : 'none'));
       $('selBar').hidden = !sel.size; $('selN').textContent = `เลือกแล้ว ${sel.size} รายการ`; $('bDelDemo').hidden = !items.some(i => i.demo);
       loadImages(rows.map(i => (i.imgs || [])[0]).filter(Boolean))
-        .then(changed => { if (changed) requestAnimationFrame(render) })
+        .then(changed => {
+          if (!changed) return;
+          requestAnimationFrame(() => {
+            document.querySelectorAll('.th[data-gal]').forEach(button => {
+              const i = items.find(x => x.id === button.dataset.gal);
+              if (i) button.innerHTML = thumbInner(i);
+            });
+          })
+        })
         .catch(e => { if (e.message !== 'auth') toast('โหลดรูปสินค้าไม่สำเร็จ: ' + e.message, 1) });
       renderExtras();
     }
@@ -2557,8 +2579,14 @@
       drawThumbs()
     };
     function thumb(i) {
-      const ids = i.imgs || [], first = ids.find(k => imgCache.has(k)); if (!first) return '';
-      return `<button class="th" data-gal="${esc(i.id)}" aria-label="ดูรูปทั้งหมดของ ${esc(i.name)}"><img src="${esc(imgCache.get(first))}" alt="" loading="lazy" decoding="async" width="72" height="72">${ids.length > 1 ? `<b>${ids.length}</b>` : ''}</button>`
+      return `<button class="th" data-gal="${esc(i.id)}" aria-label="ดูรูปทั้งหมดของ ${esc(i.name)}">${thumbInner(i)}</button>`
+    }
+    function thumbInner(i) {
+      const ids = i.imgs || [], first = ids.find(k => imgCache.has(k));
+      const image = first
+        ? `<img src="${esc(imgCache.get(first))}" alt="" loading="lazy" decoding="async" width="52" height="52">`
+        : '<span class="thPlaceholder" aria-hidden="true"></span>';
+      return `${image}${ids.length > 1 ? `<b>${ids.length}</b>` : ''}`
     }
     let gIds = [], gI = 0;
     function gShow(n) {
