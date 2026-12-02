@@ -97,6 +97,7 @@ app.get('/api/config', (req, res) => res.json({
 }));
 app.get('/api/me', auth, (req, res) => res.json({ id: req.user.id, name: req.user.name, role: req.user.role }));
 app.get('/healthz', h(async (req, res) => { await pool.query('SELECT 1'); res.send('ok'); }));
+app.get('/favicon.ico', (req, res) => res.sendFile(path.join(__dirname, 'public', 'images', 'food-gallery-logo.png')));
 
 const oauthCookieOptions = { httpOnly: true, sameSite: 'lax', secure: prod, path: '/' };
 const googleLoginFailure = (res, productId) => res.redirect('/?google_error=1' +
