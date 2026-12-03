@@ -2156,6 +2156,140 @@
       margin-top: 14px;
       font-size: 1rem
     }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--pr) 7%, transparent), transparent 28rem),
+        radial-gradient(ellipse at 8% 0, rgba(22, 143, 224, .1), transparent 30rem),
+        var(--bg)
+    }
+
+    main {
+      max-width: 1360px;
+      padding: 28px clamp(16px, 3vw, 36px) 32px
+    }
+
+    .top {
+      border-left: 1px solid var(--bd);
+      border-radius: 18px;
+      background: linear-gradient(115deg, color-mix(in srgb, var(--pr) 10%, var(--card)), var(--card) 58%);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px
+    }
+
+    .brand h1 {
+      letter-spacing: -.025em
+    }
+
+    .usr {
+      width: auto;
+      flex: 0 0 auto
+    }
+
+    .top .usr button.ghost {
+      flex: none;
+      white-space: nowrap
+    }
+
+    .cards {
+      gap: 14px;
+      margin-bottom: 18px
+    }
+
+    .cd {
+      background: linear-gradient(145deg, var(--card), color-mix(in srgb, var(--pr) 3%, var(--card)));
+      border-color: color-mix(in srgb, var(--bd) 80%, var(--pr));
+      border-radius: 16px
+    }
+
+    .toolbar {
+      padding: 18px;
+      border-radius: 16px
+    }
+
+    .tw {
+      min-height: 420px;
+      border-radius: 16px
+    }
+
+    .tw:has(td.empty) {
+      min-height: 0
+    }
+
+    .tw:has(td.empty) tbody td.empty {
+      padding: 48px 24px;
+      line-height: 1.8
+    }
+
+    .tw:has(td.empty) tbody td.empty::before {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 17px;
+      background-color: color-mix(in srgb, var(--pr) 10%, var(--card));
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230878be' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 7 9-4 9 4-9 4-9-4Z'/%3E%3Cpath d='M3 7v10l9 4 9-4V7M12 11v10'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 27px
+    }
+
+    .tw thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: color-mix(in srgb, var(--bg) 72%, var(--card));
+      color: var(--mut);
+      font-size: .88rem;
+      border-bottom-color: var(--bd)
+    }
+
+    .tw tbody tr:not(:has(td.empty)):hover {
+      background: color-mix(in srgb, var(--pr) 4%, var(--card))
+    }
+
+    #side {
+      border-radius: 16px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--wn) 5%, var(--card)), var(--card) 72%)
+    }
+
+    .dataCard {
+      border-radius: 16px
+    }
+
+    dialog {
+      border-radius: 18px;
+      box-shadow: 0 24px 80px rgba(15, 35, 55, .22)
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 35, 55, .42);
+      backdrop-filter: blur(5px)
+    }
+
+    @media(max-width:640px) {
+      main {
+        padding: 14px 12px 24px
+      }
+
+      .top {
+        border-radius: 16px
+      }
+
+      .toolbar {
+        padding: 12px
+      }
+
+      .tw {
+        min-height: 0
+      }
+
+      .tw:has(td.empty) tbody td.empty {
+        padding: 34px 14px
+      }
+    }
   </style>
 </head>
 
