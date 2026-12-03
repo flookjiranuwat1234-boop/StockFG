@@ -688,6 +688,182 @@
       gap: 16px
     }
 
+    .productDetailSection {
+      padding-top: 24px
+    }
+
+    .productBreadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: .88rem
+    }
+
+    .productBreadcrumbs a {
+      color: var(--blue-deep)
+    }
+
+    .productDetailLayout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px
+    }
+
+    .productDetailCategories {
+      align-self: start;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 16px
+    }
+
+    .productDetailCategories h2 {
+      margin: 0 0 12px;
+      font-size: 1rem
+    }
+
+    .productDetailCategories ul {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .productDetailCategories a {
+      display: block;
+      padding: 9px 2px;
+      border-top: 1px solid var(--line);
+      font-size: .9rem
+    }
+
+    .productDetailCategories a:hover,
+    .productDetailCategories a:focus-visible {
+      color: var(--blue-deep)
+    }
+
+    .productDetailContent {
+      min-width: 0
+    }
+
+    .productDetailContent > h1 {
+      margin: 0 0 22px;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      text-align: center
+    }
+
+    .productDetailHero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start
+    }
+
+    .productDetailGallery {
+      min-width: 0
+    }
+
+    .productDetailImage {
+      display: grid;
+      place-items: center;
+      min-height: 320px;
+      background: #fff
+    }
+
+    .productDetailImage img {
+      display: block;
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain
+    }
+
+    .productDetailImage .placeholder {
+      color: var(--muted)
+    }
+
+    .productDetailThumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto
+    }
+
+    .productDetailThumbs button {
+      width: 64px;
+      height: 64px;
+      flex: none;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer
+    }
+
+    .productDetailThumbs button[aria-current=true] {
+      border: 2px solid var(--blue)
+    }
+
+    .productDetailThumbs img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    .productDetailInfo h2,
+    .relatedProducts h2 {
+      margin: 0 0 14px;
+      font-size: 1rem
+    }
+
+    .productDetailInfo dl {
+      margin: 0
+    }
+
+    .productDetailInfo dl div {
+      display: grid;
+      grid-template-columns: minmax(100px, .7fr) 1.3fr;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .productDetailInfo dt {
+      color: var(--muted);
+      font-weight: 700
+    }
+
+    .productDetailInfo dd {
+      margin: 0;
+      white-space: pre-wrap;
+      line-height: 1.7
+    }
+
+    .productDetailInfo .productDetailDescription {
+      display: block;
+      margin-top: 12px;
+      border: 0
+    }
+
+    .productDetailDescription dd {
+      margin-top: 6px
+    }
+
+    .productDetailContact {
+      margin-top: 18px
+    }
+
+    .relatedProducts {
+      margin-top: 36px
+    }
+
+    .relatedProducts .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr))
+    }
+
+    .productDetailStatus {
+      color: var(--muted);
+      text-align: center
+    }
+
     .pagination {
       display: flex;
       align-items: center;
@@ -1340,87 +1516,6 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap
-    }
-
-    dialog {
-      width: min(580px, calc(100% - 28px));
-      border: 0;
-      border-radius: 22px;
-      padding: 24px;
-      color: var(--ink);
-      box-shadow: 0 22px 80px #10304a40
-    }
-
-    dialog::backdrop {
-      background: #102b40d0;
-      backdrop-filter: blur(3px)
-    }
-
-    .modalPhoto {
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: min(320px, 55vh);
-      margin: 0 auto;
-      object-fit: contain;
-      border-radius: 14px;
-      background: #edf4f8
-    }
-
-    .modalThumbs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-      overflow-x: auto
-    }
-
-    .modalThumbs button {
-      width: 64px;
-      height: 64px;
-      flex: none;
-      padding: 3px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #edf4f8;
-      cursor: pointer
-    }
-
-    .modalThumbs button[aria-current=true] {
-      border: 2px solid var(--blue);
-      background: var(--blue-soft)
-    }
-
-    .modalThumbs img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain
-    }
-
-    .modalDetailTitle {
-      margin: 18px 0 6px;
-      font-size: 1rem
-    }
-
-    .modalDescription {
-      margin: 0 0 16px;
-      color: var(--muted);
-      line-height: 1.75;
-      white-space: pre-wrap
-    }
-
-    .modalClose {
-      float: right;
-      border: 0;
-      background: var(--blue-soft);
-      color: var(--blue-deep);
-      border-radius: 50%;
-      width: 38px;
-      height: 38px;
-      font-size: 1.2rem;
-      cursor: pointer
     }
 
     .status {
@@ -2250,6 +2345,35 @@
         height: 180px
       }
 
+      .productDetailLayout,
+      .productDetailHero {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .productDetailCategories ul {
+        min-width: 0;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto
+      }
+
+      .productDetailCategories a {
+        white-space: nowrap;
+        border-top: 0
+      }
+
+      .productDetailImage {
+        min-height: 220px
+      }
+
+      .productDetailImage img {
+        max-height: 360px
+      }
+
+      .relatedProducts .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
       .about {
         grid-template-columns: 1fr;
         gap: 16px
@@ -2486,6 +2610,58 @@
         <p id="loadStatus" class="status" role="status">กำลังโหลดสินค้า…</p>
         <nav id="productPagination" class="pagination" aria-label="เลือกหน้าแสดงสินค้า"
           data-i18n-aria-label="paginationLabel" hidden></nav>
+      </div>
+    </section>
+
+    <section class="section productDetailSection" id="productDetail" hidden>
+      <div class="wrap">
+        <nav class="productBreadcrumbs" aria-label="เส้นทางสินค้า" data-i18n-aria-label="productBreadcrumbs">
+          <a href="store.html?page=products" data-i18n="navProducts">สินค้า</a>
+          <span aria-hidden="true">›</span>
+          <span id="productBreadcrumbCategory"></span>
+          <span aria-hidden="true">›</span>
+          <span id="productBreadcrumbName"></span>
+        </nav>
+        <div class="productDetailLayout">
+          <aside class="productDetailCategories">
+            <h2 data-i18n="productCategories">หมวดหมู่สินค้า</h2>
+            <ul id="productDetailCategories"></ul>
+          </aside>
+          <div class="productDetailContent">
+            <p id="productDetailStatus" class="productDetailStatus" role="status"></p>
+            <article id="productDetailArticle" hidden>
+              <h1 id="productDetailTitle"></h1>
+              <div class="productDetailHero">
+                <div class="productDetailGallery">
+                  <div class="productDetailImage">
+                    <span id="productDetailPlaceholder" class="placeholder" aria-hidden="true">✦</span>
+                    <img id="productDetailImage" alt="" hidden>
+                  </div>
+                  <div id="productDetailThumbs" class="productDetailThumbs" hidden></div>
+                </div>
+                <div class="productDetailInfo">
+                  <h2 data-i18n="productInformation">ข้อมูลสินค้า</h2>
+                  <dl>
+                    <div><dt data-i18n="productCategory">หมวดหมู่</dt><dd id="productDetailCategory"></dd></div>
+                    <div><dt data-i18n="productSku">รหัสสินค้า</dt><dd id="productDetailSku"></dd></div>
+                    <div class="productDetailDescription">
+                      <dt data-i18n="productDescriptionLabel">รายละเอียดสินค้า</dt>
+                      <dd id="productDetailDescription"></dd>
+                    </div>
+                  </dl>
+                  <p class="productDetailContact">
+                    <span data-i18n="modalContactPrompt">สอบถามรายละเอียดเพิ่มเติมได้ทาง</span>
+                    <a href="store.html?page=contact" data-i18n="navContact">ติดต่อเรา</a>
+                  </p>
+                </div>
+              </div>
+              <section id="relatedProducts" class="relatedProducts" hidden>
+                <h2 data-i18n="relatedProductsTitle">สินค้าใกล้เคียง</h2>
+                <div id="relatedProductsGrid" class="grid"></div>
+              </section>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2766,24 +2942,12 @@
         href="THIRD_PARTY_NOTICES.txt" data-i18n="notices">ประกาศสิทธิ์และใบอนุญาต</a></div>
   </footer>
 
-  <dialog id="productDialog" aria-labelledby="modalTitle">
-    <button class="modalClose" id="modalClose" aria-label="ปิด" data-i18n-aria-label="close">×</button>
-    <img id="modalImage" class="modalPhoto" alt="" hidden>
-    <div id="modalThumbs" class="modalThumbs" hidden></div>
-    <p id="modalCategory" class="tag"></p>
-    <h2 id="modalTitle"></h2>
-    <h3 class="modalDetailTitle" data-i18n="productDescriptionLabel">รายละเอียดสินค้า</h3>
-    <p id="modalDescription" class="modalDescription"></p>
-    <p class="muted"><span data-i18n="modalContactPrompt">สอบถามรายละเอียดเพิ่มเติมได้ทาง</span> <a
-        href="store.html?page=contact" id="modalContact" data-i18n="navContact">ติดต่อเรา</a></p>
-  </dialog>
-
   <script>
     const $ = id => document.getElementById(id);
     const imageCache = new Map();
     let allProducts = [];
     let allCategories = [];
-    let activeProduct = null;
+    let productDetailRenderId = 0;
     let currentContact = {};
     let productsLoaded = false;
     let productsLoadFailed = false;
@@ -2804,7 +2968,7 @@
         certificationEyebrow: 'Our Certification', certificationTitle: 'คุณภาพที่ได้รับการรับรอง', certificationDescription: 'เราได้รับการประเมินโดย BSI ตามมาตรฐานสากล เพื่อยืนยันความมุ่งมั่นด้านการบริหารคุณภาพและความเชื่อมั่นในการให้บริการ', certificationNumber: 'การบริหารคุณภาพ · FS 673669 · รับรองโดย BSI',
         visionTitle: 'วิสัยทัศน์', visionDescription: 'เป็นผู้นำเข้าและผู้จัดจำหน่ายอาหารและผลไม้พรีเมียมระดับโลกจากทั่วโลก', missionTitle: 'พันธกิจ', missionDescription: 'ตอบโจทย์ทุกฝ่ายที่เกี่ยวข้องและสร้างความสัมพันธ์ทางธุรกิจที่ยั่งยืนบนพื้นฐานคุณค่าของบริษัท', worldClassTitle: 'ระดับโลก', worldClassDescription: 'นำเข้าและจัดจำหน่ายสินค้าอาหารคุณภาพจากทั่วโลก', partnerTitle: 'ความพึงพอใจคู่ค้า', partnerDescription: 'สร้างความพึงพอใจด้วยสินค้าคุณภาพและบริการที่ได้รับการดูแล', brandTitle: 'สร้างแบรนด์', brandDescription: 'ดูแลคุณภาพสินค้าและสร้างภาพลักษณ์แบรนด์ที่ดีอย่างต่อเนื่อง', integrityTitle: 'ความซื่อสัตย์', integrityDescription: 'ดำเนินธุรกิจด้วยความซื่อสัตย์ต่อผู้ส่งออก ลูกค้า พาร์ตเนอร์ และทีมงาน',
         contactTitle: 'ติดต่อเรา', contactMessage: 'สอบถามรายละเอียดสินค้าและข้อมูลเพิ่มเติมผ่านช่องทางติดต่อด้านล่าง', contactDetailsTitle: 'ช่องทางติดต่อ', contactMapTitle: 'แผนที่สำนักงาน Food Gallery Limited', contactFormTitle: 'ส่งข้อความถึงเรา', contactFormNote: 'เมื่อกดส่ง ระบบจะเปิดแอปอีเมลพร้อมร่างข้อความ คุณต้องยืนยันส่งในแอปอีเมลอีกครั้ง', contactFirstName: 'ชื่อ', contactLastName: 'นามสกุล', contactSubjectField: 'หัวข้อ', contactMessageField: 'ข้อความ', contactSend: 'ส่งข้อความทางอีเมล', contactMailSubject: 'ติดต่อจากเว็บไซต์', contactNameLabel: 'ชื่อ', notices: 'ประกาศสิทธิ์และใบอนุญาต', close: 'ปิด', modalContactPrompt: 'สอบถามรายละเอียดเพิ่มเติมได้ทาง',
-        homeTitle: 'สินค้าและข่าวสาร | Food Gallery', loadingProducts: 'กำลังโหลดสินค้า…', showingCount: 'แสดง {start}–{end} จาก {total} รายการ', previousPage: 'ก่อนหน้า', nextPage: 'ถัดไป', goToPage: 'ไปหน้าที่ {page}', paginationLabel: 'เลือกหน้าแสดงสินค้า', noMatchingProducts: 'ยังไม่มีสินค้าที่ตรงกับการค้นหา', noCategoryProducts: 'ยังไม่มีสินค้าที่เผยแพร่ในหมวดนี้', noPublishedProducts: 'ยังไม่มีสินค้าที่เผยแพร่', noNewProducts: 'ยังไม่มีสินค้าใหม่ที่เผยแพร่', loadFailed: 'โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่ภายหลัง', unableProducts: 'ไม่สามารถเชื่อมต่อข้อมูลสินค้าได้', imageUnavailable: 'รูปภาพไม่พร้อมใช้งาน', product: 'สินค้า', productDetails: 'ดูรายละเอียด', productDescriptionLabel: 'รายละเอียดสินค้า', noProductDescription: 'ยังไม่มีรายละเอียดสินค้า', email: 'อีเมล', phone: 'โทร', metaDescription: 'เลือกชมสินค้าใหม่ กิจกรรม และโปรโมชั่นจาก Food Gallery'
+        homeTitle: 'สินค้าและข่าวสาร | Food Gallery', loadingProducts: 'กำลังโหลดสินค้า…', showingCount: 'แสดง {start}–{end} จาก {total} รายการ', previousPage: 'ก่อนหน้า', nextPage: 'ถัดไป', goToPage: 'ไปหน้าที่ {page}', paginationLabel: 'เลือกหน้าแสดงสินค้า', noMatchingProducts: 'ยังไม่มีสินค้าที่ตรงกับการค้นหา', noCategoryProducts: 'ยังไม่มีสินค้าที่เผยแพร่ในหมวดนี้', noPublishedProducts: 'ยังไม่มีสินค้าที่เผยแพร่', noNewProducts: 'ยังไม่มีสินค้าใหม่ที่เผยแพร่', loadFailed: 'โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่ภายหลัง', unableProducts: 'ไม่สามารถเชื่อมต่อข้อมูลสินค้าได้', imageUnavailable: 'รูปภาพไม่พร้อมใช้งาน', product: 'สินค้า', productDetails: 'ดูรายละเอียด', productCategories: 'หมวดหมู่สินค้า', productBreadcrumbs: 'เส้นทางสินค้า', productInformation: 'ข้อมูลสินค้า', productCategory: 'หมวดหมู่', productSku: 'รหัสสินค้า', relatedProductsTitle: 'สินค้าใกล้เคียง', productNotFound: 'ไม่พบสินค้าที่ต้องการ หรือสินค้านี้ไม่ได้เผยแพร่แล้ว', noProductImage: 'ไม่มีรูปภาพสินค้า', productDescriptionLabel: 'รายละเอียดสินค้า', noProductDescription: 'ยังไม่มีรายละเอียดสินค้า', email: 'อีเมล', phone: 'โทร', metaDescription: 'เลือกชมสินค้าใหม่ กิจกรรม และโปรโมชั่นจาก Food Gallery'
       },
       en: {
         introBrand: 'Food Gallery · The Gallery of Fine Food', introEyebrow: 'THE GALLERY OF FINE FOOD', introTitle: 'A world of fine ingredients', introMessage: 'Carefully selected food products to inspire every idea in your kitchen.', introLoading: 'Discover a world of fine food',
@@ -2820,7 +2984,7 @@
         certificationEyebrow: 'Our Certification', certificationTitle: 'Quality you can trust', certificationDescription: 'We have been independently assessed by BSI against internationally recognized standards, reflecting our commitment to quality management and reliable service.', certificationNumber: 'Quality Management · FS 673669 · Certified by BSI',
         visionTitle: 'Our Vision', visionDescription: 'To be a world-class importer and distributor of premium food and fruit from around the world.', missionTitle: 'Our Mission', missionDescription: 'To satisfy stakeholders and build lasting customer and supplier relationships based on company values.', worldClassTitle: 'World Class', worldClassDescription: 'We import and distribute selected premium food products from around the world.', partnerTitle: 'Partner Satisfaction', partnerDescription: 'We satisfy our partners with quality products and attentive service.', brandTitle: 'Brand Building', brandDescription: 'We maintain product quality and build a strong, consistent market image.', integrityTitle: 'Integrity', integrityDescription: 'We act with integrity toward suppliers, customers, partners and staff.',
         contactTitle: 'Contact us', contactMessage: 'For product enquiries and more information, please use the contact details below.', contactDetailsTitle: 'Contact details', contactMapTitle: 'Food Gallery Limited office map', contactFormTitle: 'Send us a message', contactFormNote: 'Submitting opens a draft in your email app. You will need to confirm sending it there.', contactFirstName: 'First name', contactLastName: 'Last name', contactSubjectField: 'Subject', contactMessageField: 'Message', contactSend: 'Send by email', contactMailSubject: 'Website enquiry', contactNameLabel: 'Name', notices: 'Notices & licenses', close: 'Close', modalContactPrompt: 'For more information, contact us via',
-        homeTitle: 'Products and News | Food Gallery', loadingProducts: 'Loading products…', showingCount: 'Showing {start}–{end} of {total} products', previousPage: 'Previous', nextPage: 'Next', goToPage: 'Go to page {page}', paginationLabel: 'Product pages', noMatchingProducts: 'No products match your search.', noCategoryProducts: 'No published products in this category yet.', noPublishedProducts: 'No products have been published.', noNewProducts: 'No new products have been published.', loadFailed: 'Could not load data. Please try again later.', unableProducts: 'Unable to connect to product data.', imageUnavailable: 'Image unavailable', product: 'Product', productDetails: 'View details', productDescriptionLabel: 'Product details', noProductDescription: 'No product details have been added yet.', email: 'Email', phone: 'Phone', metaDescription: 'Browse new products, activities and promotions from Food Gallery'
+        homeTitle: 'Products and News | Food Gallery', loadingProducts: 'Loading products…', showingCount: 'Showing {start}–{end} of {total} products', previousPage: 'Previous', nextPage: 'Next', goToPage: 'Go to page {page}', paginationLabel: 'Product pages', noMatchingProducts: 'No products match your search.', noCategoryProducts: 'No published products in this category yet.', noPublishedProducts: 'No products have been published.', noNewProducts: 'No new products have been published.', loadFailed: 'Could not load data. Please try again later.', unableProducts: 'Unable to connect to product data.', imageUnavailable: 'Image unavailable', product: 'Product', productDetails: 'View details', productCategories: 'Product Categories', productBreadcrumbs: 'Product breadcrumbs', productInformation: 'Product information', productCategory: 'Category', productSku: 'SKU', relatedProductsTitle: 'Related products', productNotFound: 'This product could not be found or is no longer published.', noProductImage: 'No product image is available.', productDescriptionLabel: 'Product details', noProductDescription: 'No product details have been added yet.', email: 'Email', phone: 'Phone', metaDescription: 'Browse new products, activities and promotions from Food Gallery'
       }
     };
     const categoryTranslations = {
@@ -2937,33 +3101,36 @@
       document.querySelector('meta[name="description"]').content = translate('metaDescription');
       selectPage();
       renderProducts();
-      if (activeProduct) updateProductDialog(activeProduct);
+      renderProductDetail();
       renderContact(currentContact);
     }
     function selectPage() {
-      const requested = new URLSearchParams(location.search).get('page') || 'home';
-      document.body.classList.toggle('aboutPage', requested === 'about');
-      const categoryKey = new URLSearchParams(location.search).get('category');
+      const params = new URLSearchParams(location.search);
+      const requested = params.get('page') || 'home';
+      const productPage = Boolean(params.get('product'));
+      const page = productPage ? 'product' : requested;
+      document.body.classList.toggle('aboutPage', page === 'about');
+      const categoryKey = params.get('category');
       const categoryName = $('category').value ? translatedCategory($('category').value) : categoryKey ? translatedCategory(categoryKey) : '';
-      const pageNames = { products: translate('navProducts'), category: categoryName || translate('categoryPageTitle'), activities: translate('navActivities'), new: translate('navNew'), promotions: translate('navPromotions'), about: translate('navAbout'), contact: translate('navContact') };
-      const page = requested === 'home' || Object.prototype.hasOwnProperty.call(pageNames, requested) ? requested : 'home';
+      const pageNames = { products: translate('navProducts'), category: categoryName || translate('categoryPageTitle'), activities: translate('navActivities'), new: translate('navNew'), promotions: translate('navPromotions'), about: translate('navAbout'), contact: translate('navContact'), product: translate('productDetails') };
+      const validPage = page === 'home' || Object.prototype.hasOwnProperty.call(pageNames, page) ? page : 'home';
       const detailKey = currentCategoryKey();
-      const categoryDetail = page === 'category' ? (categoryDetails[detailKey] || { description: 'categoryGenericDescription' }) : null;
-      const sectionPage = page === 'category' ? 'products' : page;
+      const categoryDetail = validPage === 'category' ? (categoryDetails[detailKey] || { description: 'categoryGenericDescription' }) : null;
+      const sectionPage = validPage === 'category' ? 'products' : validPage === 'product' ? 'productDetail' : validPage;
       const homeSections = new Set(['home', 'products', 'partners', 'about', 'contact']);
       const aboutSections = new Set(['about', 'partners']);
-      document.querySelector('.hero').hidden = page !== 'home';
+      document.querySelector('.hero').hidden = validPage !== 'home';
       document.querySelectorAll('main>section[id]').forEach(section => {
-        section.hidden = page === 'home'
+        section.hidden = validPage === 'home'
           ? !homeSections.has(section.id)
-          : page === 'about'
+          : validPage === 'about'
             ? !aboutSections.has(section.id)
             : section.id !== sectionPage
       });
-      $('productTools').hidden = page === 'home';
-      $('productsGrid').hidden = page === 'home';
-      $('loadStatus').hidden = page === 'home';
-      $('categoryOverview').hidden = page === 'category';
+      $('productTools').hidden = validPage === 'home' || validPage === 'product';
+      $('productsGrid').hidden = validPage === 'home' || validPage === 'product';
+      $('loadStatus').hidden = validPage === 'home' || validPage === 'product';
+      $('categoryOverview').hidden = validPage === 'category' || validPage === 'product';
       $('categoryDetail').hidden = !categoryDetail;
       $('categoryDetail').classList.toggle('noImage', !categoryDetail || !categoryDetail.image);
       $('categoryDetailImage').hidden = !categoryDetail || !categoryDetail.image;
@@ -2972,16 +3139,16 @@
         $('categoryDetailImage').alt = categoryName || translate(detailKey);
         $('categoryDetailDescription').textContent = translate(categoryDetail.description);
       }
-      $('productsTitle').textContent = page === 'category' ? (categoryName || translate('categoryPageTitle')) : translate('productsTitle');
-      $('productsDescription').textContent = page === 'category' ? translate('categoryPageDescription') : translate('productsDescription');
-      if (page === 'home' || page === 'products') {
+      $('productsTitle').textContent = validPage === 'category' ? (categoryName || translate('categoryPageTitle')) : translate('productsTitle');
+      $('productsDescription').textContent = validPage === 'category' ? translate('categoryPageDescription') : translate('productsDescription');
+      if (validPage === 'home' || validPage === 'products') {
         document.querySelectorAll('.categoryTag img[data-src]:not([src])').forEach(image => { image.src = image.dataset.src });
       }
       document.querySelectorAll('[data-page]').forEach(link => {
-        if (link.dataset.page === page) link.setAttribute('aria-current', 'page');
+        if (link.dataset.page === validPage) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current')
       });
-      document.title = page === 'home' ? translate('homeTitle') : `${pageNames[page]} | Food Gallery`;
+      document.title = validPage === 'home' ? translate('homeTitle') : `${pageNames[validPage] || translate('navProducts')} | Food Gallery`;
     }
     function productImage(id) {
       if (!id) return Promise.resolve('');
@@ -3035,53 +3202,118 @@
         if (imageObserver) { node.dataset.imageId = product.image; imageObserver.observe(node) }
         else fillImage(image, product.image);
       }
-      const open = () => showProduct(product);
+      const open = () => { location.href = `store.html?product=${encodeURIComponent(product.id)}` };
       node.addEventListener('click', open);
       node.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open() } });
       return node;
     }
-    function updateProductDialog(product) {
-      $('modalTitle').textContent = productName(product);
-      $('modalCategory').textContent = translatedCategory(product.cat);
-      $('modalDescription').textContent = String(product.description || '').trim() || translate('noProductDescription');
+    function renderProductCategories() {
+      const list = $('productDetailCategories');
+      list.replaceChildren();
+      for (const category of selectableCategories()) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `store.html?${new URLSearchParams({ page: 'category', category })}`;
+        link.textContent = translatedCategory(category);
+        list.append(item);
+        item.append(link);
+      }
     }
-    async function showProduct(product) {
-      activeProduct = product;
-      updateProductDialog(product);
-      const image = $('modalImage'); image.hidden = true; image.removeAttribute('src');
-      const thumbs = $('modalThumbs');
-      thumbs.replaceChildren();
-      thumbs.hidden = true;
+    function renderProductDetail() {
+      const renderId = ++productDetailRenderId;
+      const params = new URLSearchParams(location.search);
+      const productId = params.get('product');
+      const article = $('productDetailArticle');
+      const status = $('productDetailStatus');
+      const related = $('relatedProducts');
+      article.hidden = true;
+      related.hidden = true;
+      renderProductCategories();
+      if (!productId) return;
+      if (!productsLoaded && !productsLoadFailed) {
+        status.textContent = translate('loadingProducts');
+        return;
+      }
+      if (productsLoadFailed) {
+        status.textContent = translate('loadFailed');
+        return;
+      }
+      const product = allProducts.find(item => String(item.id) === productId);
+      if (!product) {
+        status.textContent = translate('productNotFound');
+        document.title = `${translate('productDetails')} | Food Gallery`;
+        return;
+      }
+      status.textContent = '';
+      article.hidden = false;
+      const name = productName(product);
+      const category = translatedCategory(product.cat);
+      $('productDetailTitle').textContent = name;
+      $('productBreadcrumbCategory').textContent = category;
+      $('productBreadcrumbName').textContent = name;
+      $('productDetailCategory').textContent = category;
+      $('productDetailSku').textContent = String(product.sku || '—');
+      $('productDetailDescription').textContent = String(product.description || '').trim() || translate('noProductDescription');
+      document.title = `${name} | Food Gallery`;
+
+      const image = $('productDetailImage');
+      const placeholder = $('productDetailPlaceholder');
+      const thumbs = $('productDetailThumbs');
       const ids = Array.isArray(product.images) && product.images.length
         ? product.images
         : product.image ? [product.image] : [];
-      const sources = [];
-      for (const id of ids) {
-        try { sources.push(await productImage(id)) } catch (e) { }
-      }
-      const showImage = (src, index) => {
-        image.src = src;
-        image.hidden = false;
-        [...thumbs.children].forEach((button, buttonIndex) => {
-          button.setAttribute('aria-current', String(buttonIndex === index));
+      image.hidden = true;
+      image.removeAttribute('src');
+      image.alt = name;
+      placeholder.hidden = false;
+      placeholder.textContent = ids.length ? '✦' : translate('noProductImage');
+      thumbs.replaceChildren();
+      thumbs.hidden = true;
+      if (ids.length) {
+        Promise.all(ids.map(async id => {
+          try { return await productImage(id) }
+          catch (error) {
+            console.warn('Could not load a product detail image.', error);
+            return '';
+          }
+        })).then(sources => {
+          if (renderId !== productDetailRenderId) return;
+          const available = sources.filter(Boolean);
+          if (!available.length) {
+            placeholder.textContent = translate('imageUnavailable');
+            return;
+          }
+          const showImage = index => {
+            image.src = available[index];
+            image.hidden = false;
+            placeholder.hidden = true;
+            Array.from(thumbs.children).forEach((button, buttonIndex) => {
+              button.setAttribute('aria-current', String(buttonIndex === index));
+            });
+          };
+          available.forEach((src, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.setAttribute('aria-label', `${translate('productDetails')} ${index + 1}`);
+            const thumbnail = document.createElement('img');
+            thumbnail.src = src;
+            thumbnail.alt = '';
+            button.append(thumbnail);
+            button.addEventListener('click', () => showImage(index));
+            thumbs.append(button);
+          });
+          thumbs.hidden = available.length < 2;
+          showImage(0);
         });
-      };
-      if (sources.length) {
-        showImage(sources[0], 0);
-        sources.forEach((src, index) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.setAttribute('aria-label', `${translate('productDetails')} ${index + 1}`);
-          const thumbnail = document.createElement('img');
-          thumbnail.src = src;
-          thumbnail.alt = '';
-          button.append(thumbnail);
-          button.onclick = () => showImage(src, index);
-          thumbs.append(button);
-        });
-        thumbs.hidden = sources.length < 2;
       }
-      $('productDialog').showModal();
+
+      const relatedProducts = allProducts
+        .filter(item => item.id !== product.id && (!product.cat || categoriesMatch(item.cat, product.cat)))
+        .slice(0, 4);
+      const relatedGrid = $('relatedProductsGrid');
+      relatedGrid.replaceChildren();
+      relatedProducts.forEach(item => relatedGrid.append(productCard(item, false)));
+      related.hidden = !relatedProducts.length;
     }
     function filteredProducts() {
       const query = $('search').value.trim().toLocaleLowerCase(currentLanguage);
@@ -3278,9 +3510,6 @@
       catch (error) { console.warn('Could not save the storefront language preference.', error) }
       applyLanguage();
     }));
-    $('modalClose').onclick = () => $('productDialog').close();
-    $('modalContact').onclick = () => $('productDialog').close();
-    $('productDialog').addEventListener('close', () => { activeProduct = null });
     $('contactForm').addEventListener('submit', event => {
       event.preventDefault();
       const form = event.currentTarget;
