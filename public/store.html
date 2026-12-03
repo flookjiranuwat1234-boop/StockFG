@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#e8f0e9">
-  <link rel="icon" type="image/png" href="images/food-gallery-logo.png">
+  <link id="storeFavicon" rel="icon" type="image/png" href="images/food-gallery-logo.png">
   <title>สินค้าและข่าวสาร | Food Gallery</title>
   <meta name="description" content="เลือกชมสินค้าใหม่ กิจกรรม และโปรโมชั่นจาก Food Gallery">
   <link rel="preload" as="image" href="images/category-produce.jpg" fetchpriority="high">
@@ -2424,6 +2424,12 @@
       if (sessionStorage.getItem('foodGalleryEntranceSeen') === 'true') document.documentElement.classList.add('intro-seen');
       else sessionStorage.setItem('foodGalleryEntranceSeen', 'true');
     } catch (error) { console.warn('Could not store the storefront intro state.', error) }
+    window.foodGalleryMediaPromise = fetch('/api/storefront/media')
+      .then(response => { if (!response.ok) throw new Error('Storefront media request failed'); return response.json() })
+      .catch(error => {
+        console.error('Could not load storefront image settings.', error);
+        return { slots: [] };
+      });
   </script>
 </head>
 
@@ -2436,19 +2442,19 @@
     <div class="introStage">
       <div class="introHalo" aria-hidden="true"></div>
       <div class="introFoodCard introFoodSeafood" aria-hidden="true">
-        <img src="images/category-seafood.jpg" alt="" width="280" height="280" fetchpriority="high" decoding="async">
+        <img src="images/category-seafood.jpg" data-site-image="category-seafood" alt="" width="280" height="280" fetchpriority="high" decoding="async">
         <span data-i18n="seafood">อาหารทะเล</span>
       </div>
       <div class="introFoodCard introFoodProduce" aria-hidden="true">
-        <img src="images/category-produce.jpg" alt="" width="360" height="360" fetchpriority="high" decoding="async">
+        <img src="images/category-produce.jpg" data-site-image="category-produce" alt="" width="360" height="360" fetchpriority="high" decoding="async">
         <span data-i18n="produce">ผักและผลไม้</span>
       </div>
       <div class="introFoodCard introFoodBakery" aria-hidden="true">
-        <img src="images/category-bakery.jpg" alt="" width="320" height="280" fetchpriority="high" decoding="async">
+        <img src="images/category-bakery.jpg" data-site-image="category-bakery" alt="" width="320" height="280" fetchpriority="high" decoding="async">
         <span data-i18n="bakery">ผลิตภัณฑ์ขนมอบ</span>
       </div>
       <div class="introRevealCard">
-        <img class="introLogo" src="images/food-gallery-logo.png" alt="Food Gallery — The Gallery of Fine Food">
+        <img class="introLogo" src="images/food-gallery-logo.png" data-site-image="food-gallery-logo" alt="Food Gallery — The Gallery of Fine Food">
         <span class="introEyebrow" data-i18n="introEyebrow">THE GALLERY OF FINE FOOD</span>
         <h1 id="introTitle" data-i18n="introTitle">เปิดโลกวัตถุดิบคุณภาพ</h1>
         <p id="introMessage" data-i18n="introMessage">คัดสรรวัตถุดิบและสินค้าอาหารคุณภาพ เพื่อเติมเต็มทุกไอเดียในครัว
@@ -2494,7 +2500,7 @@
         </svg>
       </button>
       <a class="brand" href="store.html" aria-label="Food Gallery หน้าแรก" data-i18n-aria-label="brandHome">
-        <img class="brandLogo" src="images/food-gallery-logo.png" alt="Food Gallery — The Gallery of Fine Food">
+        <img class="brandLogo" src="images/food-gallery-logo.png" data-site-image="food-gallery-logo" alt="Food Gallery — The Gallery of Fine Food">
       </a>
       <nav class="links" aria-label="เมนูหลัก" data-i18n-aria-label="mainMenu">
         <a href="store.html?page=products" data-page="products" data-i18n="navProducts">สินค้า</a>
@@ -2565,12 +2571,12 @@
                 data-i18n="heroAbout">รู้จักเรา</a></div>
           </div>
           <div class="heroVisual" role="group" aria-label="หมวดหมู่อาหาร" data-i18n-aria-label="heroVisual">
-            <div class="heroPhoto heroPhotoMain"><img src="images/category-produce.jpg" alt="ผักและผลไม้"
+            <div class="heroPhoto heroPhotoMain"><img src="images/category-produce.jpg" data-site-image="category-produce" alt="ผักและผลไม้"
                 data-i18n-alt="produce" width="360" height="360" fetchpriority="high" decoding="async"><span aria-hidden="true"
                 data-i18n="produce">ผักและผลไม้</span></div>
-            <div class="heroPhoto heroPhotoTop"><img src="images/category-seafood.jpg" alt="อาหารทะเล"
+            <div class="heroPhoto heroPhotoTop"><img src="images/category-seafood.jpg" data-site-image="category-seafood" alt="อาหารทะเล"
                 data-i18n-alt="seafood" width="280" height="280" decoding="async"><span aria-hidden="true" data-i18n="seafood">อาหารทะเล</span></div>
-            <div class="heroPhoto heroPhotoBottom"><img src="images/category-bakery.jpg" alt="ผลิตภัณฑ์ขนมอบ"
+            <div class="heroPhoto heroPhotoBottom"><img src="images/category-bakery.jpg" data-site-image="category-bakery" alt="ผลิตภัณฑ์ขนมอบ"
                 data-i18n-alt="bakery" width="320" height="280" decoding="async"><span aria-hidden="true" data-i18n="bakery">ผลิตภัณฑ์ขนมอบ</span></div>
           </div>
         </div>
@@ -2842,7 +2848,7 @@
             <p class="aboutLead" data-i18n="aboutLead">Food Gallery Limited เป็นผู้นำเข้าและผู้จัดจำหน่ายสินค้าขนานแท้และอาหารพรีเมียมจากทั่วโลก เพื่อส่งมอบคุณภาพให้กับซูเปอร์มาร์เก็ต โรงแรม ร้านอาหาร และธุรกิจบริการด้านอาหารในประเทศไทย</p>
             <p data-i18n="aboutDescription">เราคัดสรรแบรนด์และผลิตภัณฑ์จากแหล่งทั่วโลก พร้อมขยายเครือข่ายพันธมิตรผู้ส่งออกและผู้สนับสนุนที่เชื่อถือได้</p>
           </div>
-          <div class="aboutArt" aria-hidden="true"><img src="images/about-food-gallery.jpg" alt="" width="900"
+          <div class="aboutArt" aria-hidden="true"><img src="images/about-food-gallery.jpg" data-site-image="about-food-gallery" alt="" width="900"
               height="900" loading="lazy" decoding="async"></div>
         </div>
         <div class="aboutStats" aria-label="ข้อมูลบริษัท">
@@ -3067,6 +3073,7 @@
         link.href = `store.html?${new URLSearchParams({ page: 'category', category })}`;
         if (key) {
           const image = document.createElement('img'); image.dataset.src = categoryDetails[key].image;
+          image.dataset.siteImage = categoryMediaSlot(key);
           image.alt = translatedCategory(category); image.loading = 'lazy'; link.append(image);
         }
         const title = document.createElement('strong'); title.textContent = translatedCategory(category);
@@ -3074,6 +3081,50 @@
         description.textContent = translate(key ? categoryDetails[key].description : 'categoryGenericDescription');
         link.append(title, description); container.append(link);
       }
+    }
+    let customSiteImageSlots = new Set();
+    const siteImageObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        loadSiteImage(entry.target);
+      }
+    }, { rootMargin: '250px' }) : null;
+    function categoryMediaSlot(key) {
+      return `category-${key === 'beverages' ? 'beverage' : key}`;
+    }
+    function watchSiteImages(root = document) {
+      if (!customSiteImageSlots.size) return;
+      root.querySelectorAll('img[data-site-image]').forEach(image => {
+        if (!customSiteImageSlots.has(image.dataset.siteImage) || image.dataset.siteMediaLoaded) return;
+        if (siteImageObserver) siteImageObserver.observe(image);
+        else loadSiteImage(image);
+      });
+    }
+    function loadSiteImage(image) {
+      const slot = image.dataset.siteImage;
+      if (!customSiteImageSlots.has(slot) || image.dataset.siteMediaLoaded) return;
+      const fallback = image.dataset.siteMediaFallback || image.getAttribute('src') || image.dataset.src;
+      image.dataset.siteMediaFallback = fallback || '';
+      image.dataset.siteMediaLoaded = 'true';
+      image.addEventListener('error', () => {
+        if (fallback) image.src = fallback;
+        console.error(`Could not load custom storefront image: ${slot}`);
+      }, { once: true });
+      image.src = `/api/storefront/media/${encodeURIComponent(slot)}`;
+    }
+    async function applySiteMediaOverrides() {
+      const data = await window.foodGalleryMediaPromise;
+      customSiteImageSlots = new Set(Array.isArray(data.slots) ? data.slots : []);
+      document.querySelectorAll('.partnerLogo img[src]').forEach(image => {
+        const match = /(?:^|\/)images\/partners\/([^/?#]+)\.(?:png|jpe?g|webp)$/i.exec(image.getAttribute('src'));
+        if (match) image.dataset.siteImage = `partner-${match[1]}`;
+      });
+      if (customSiteImageSlots.has('food-gallery-logo')) {
+        $('storeFavicon').href = '/api/storefront/media/food-gallery-logo';
+        $('storeFavicon').removeAttribute('type');
+      }
+      watchSiteImages();
     }
     function productName(product) {
       return currentLanguage === 'en' ? (product.name_en || product.name) : (product.name_th || product.name);
@@ -3135,7 +3186,10 @@
       $('categoryDetail').classList.toggle('noImage', !categoryDetail || !categoryDetail.image);
       $('categoryDetailImage').hidden = !categoryDetail || !categoryDetail.image;
       if (categoryDetail) {
-        if (categoryDetail.image) $('categoryDetailImage').src = categoryDetail.image;
+        if (categoryDetail.image) {
+          $('categoryDetailImage').src = categoryDetail.image;
+          $('categoryDetailImage').dataset.siteImage = categoryMediaSlot(detailKey);
+        }
         $('categoryDetailImage').alt = categoryName || translate(detailKey);
         $('categoryDetailDescription').textContent = translate(categoryDetail.description);
       }
@@ -3149,6 +3203,7 @@
         else link.removeAttribute('aria-current')
       });
       document.title = validPage === 'home' ? translate('homeTitle') : `${pageNames[validPage] || translate('navProducts')} | Food Gallery`;
+      watchSiteImages();
     }
     function productImage(id) {
       if (!id) return Promise.resolve('');
@@ -3532,6 +3587,7 @@
     $('loadStatus').textContent = translate('loadingProducts');
     applyLanguage();
     renderContact({});
+    applySiteMediaOverrides();
     const pageWithoutStorefrontData = ['activities', 'promotions', 'about'].includes(new URLSearchParams(location.search).get('page'));
     if (!pageWithoutStorefrontData) {
       (async () => {

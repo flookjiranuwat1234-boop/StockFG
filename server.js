@@ -1,4 +1,5 @@
 'use strict';
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
@@ -53,6 +54,30 @@ const int = v => Math.max(0, Math.min(1e9, parseInt(v, 10) || 0));
 const ID_RE = /^[\w-]{1,64}$/;
 const USER_ROLES = new Set(['user', 'super_admin']);
 const fail = (status, error) => Object.assign(new Error(error), { status });
+const STOREFRONT_MEDIA = [
+  { slot: 'food-gallery-logo', label: 'โลโก้เว็บไซต์', section: 'แบรนด์', src: 'images/food-gallery-logo.png' },
+  { slot: 'category-produce', label: 'ผักและผลไม้', section: 'ภาพหมวดหมู่', src: 'images/category-produce.jpg' },
+  { slot: 'category-meat', label: 'เนื้อสัตว์', section: 'ภาพหมวดหมู่', src: 'images/category-meat.jpg' },
+  { slot: 'category-seafood', label: 'อาหารทะเล', section: 'ภาพหมวดหมู่', src: 'images/category-seafood.jpg' },
+  { slot: 'category-beverage', label: 'เครื่องดื่ม', section: 'ภาพหมวดหมู่', src: 'images/category-beverage.jpg' },
+  { slot: 'category-grocery', label: 'อาหารแห้ง', section: 'ภาพหมวดหมู่', src: 'images/category-grocery.jpg' },
+  { slot: 'category-bakery', label: 'ผลิตภัณฑ์ขนมอบ', section: 'ภาพหมวดหมู่', src: 'images/category-bakery.jpg' },
+  { slot: 'category-dairy', label: 'นมและผลิตภัณฑ์จากนม', section: 'ภาพหมวดหมู่', src: 'images/category-dairy.jpg' },
+  { slot: 'category-snacks', label: 'ขนมขบเคี้ยว', section: 'ภาพหมวดหมู่', src: 'images/category-snacks.jpg' },
+  { slot: 'about-food-gallery', label: 'ภาพหน้าเกี่ยวกับเรา', section: 'หน้าเกี่ยวกับเรา', src: 'images/about-food-gallery.jpg' },
+  ...fs.readdirSync(path.join(__dirname, 'public', 'images', 'partners'))
+    .filter(filename => /\.(?:png|jpe?g|webp)$/i.test(filename))
+    .map(filename => {
+      const name = path.parse(filename).name.replace(/^Brand_logo_/i, '').replace(/[-_]+/g, ' ');
+      return {
+        slot: `partner-${path.parse(filename).name}`,
+        label: name,
+        section: 'โลโก้พาร์ตเนอร์',
+        src: `images/partners/${filename}`,
+      };
+    }),
+];
+const storefrontMediaBySlot = new Map(STOREFRONT_MEDIA.map(media => [media.slot, media]));
 
 const auth = (req, res, next) => {
   let claims;
@@ -324,6 +349,60 @@ app.get('/api/storefront', h(async (req, res) => {
       phone: process.env.STORE_CONTACT_PHONE || '',
     },
   });
+}));
+app.get('/api/storefront/media', h(async (req, res) => {
+  const { rows } = await pool.query('SELECT slot FROM storefront_media');
+  res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=300');
+  res.json({ slots: rows.map(row => row.slot).filter(slot => storefrontMediaBySlot.has(slot)) });
+}));
+app.get('/api/storefront/media/:slot', h(async (req, res) => {
+  const slot = String(req.params.slot || '');
+  if (!storefrontMediaBySlot.has(slot)) throw fail(404, 'ไม่พบรูปเว็บไซต์');
+  const { rows } = await pool.query('SELECT data FROM storefront_media WHERE slot=$1', [slot]);
+  if (!rows.length) throw fail(404, 'ยังไม่ได้กำหนดรูปนี้');
+  const match = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/.exec(rows[0].data);
+  if (!match) throw fail(500, 'ข้อมูลรูปเว็บไซต์ไม่ถูกต้อง');
+  res.set({
+    'Cache-Control': 'public, max-age=30, stale-while-revalidate=300',
+    'Content-Type': match[1],
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.send(Buffer.from(match[2], 'base64'));
+}));
+app.get('/api/admin/storefront-media', auth, superAdmin, h(async (req, res) => {
+  const { rows } = await pool.query('SELECT slot,updated_by,updated_at FROM storefront_media');
+  const saved = new Map(rows.map(row => [row.slot, row]));
+  res.json({
+    items: STOREFRONT_MEDIA.map(({ slot, label, section, src }) => ({
+      slot,
+      label,
+      section,
+      src,
+      hasCustom: saved.has(slot),
+      updatedBy: saved.get(slot)?.updated_by || '',
+      updatedAt: saved.get(slot)?.updated_at || null,
+    })),
+  });
+}));
+app.put('/api/admin/storefront-media/:slot', auth, superAdmin, h(async (req, res) => {
+  const slot = String(req.params.slot || '');
+  const data = req.body && req.body.data;
+  if (!storefrontMediaBySlot.has(slot)) throw fail(404, 'ไม่พบตำแหน่งรูปเว็บไซต์');
+  if (typeof data !== 'string' ||
+      !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(data) ||
+      data.length > 3000000) throw fail(400, 'รูปภาพไม่ถูกต้องหรือใหญ่เกินไป');
+  await pool.query(
+    `INSERT INTO storefront_media (slot,data,updated_by,updated_at)
+     VALUES ($1,$2,$3,now())
+     ON CONFLICT (slot) DO UPDATE SET data=EXCLUDED.data,updated_by=EXCLUDED.updated_by,updated_at=now()`,
+    [slot, data, req.user.username]);
+  res.json({ ok: true });
+}));
+app.delete('/api/admin/storefront-media/:slot', auth, superAdmin, h(async (req, res) => {
+  const slot = String(req.params.slot || '');
+  if (!storefrontMediaBySlot.has(slot)) throw fail(404, 'ไม่พบตำแหน่งรูปเว็บไซต์');
+  await pool.query('DELETE FROM storefront_media WHERE slot=$1', [slot]);
+  res.json({ ok: true });
 }));
 app.get('/api/storefront/images/:id', h(async (req, res) => {
   const id = String(req.params.id || '');

@@ -1408,6 +1408,96 @@
       gap: 18px
     }
 
+    .siteMediaGroup {
+      margin-top: 20px
+    }
+
+    .siteMediaGroup h3 {
+      margin: 0 0 10px;
+      font-size: 1rem
+    }
+
+    .siteMediaGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px
+    }
+
+    .siteMediaCard {
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid var(--bd);
+      border-radius: 10px
+    }
+
+    .siteMediaCard h4 {
+      min-height: 2.5em;
+      margin: 0 0 8px;
+      font-size: .9rem
+    }
+
+    .siteMediaPreview {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 132px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--bd) 18%, var(--card))
+    }
+
+    .siteMediaPreview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    .siteMediaPreview img.siteMediaCover {
+      object-fit: cover
+    }
+
+    .siteMediaActions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .siteMediaActions label,
+    .siteMediaActions button {
+      flex: 1 1 100px;
+      min-height: 36px;
+      margin: 0
+    }
+
+    .siteMediaActions label.pr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-size: .86rem
+    }
+
+    .siteMediaActions input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%)
+    }
+
+    .siteMediaStatus {
+      min-height: 2.6em;
+      margin: 7px 0 0;
+      font-size: .78rem;
+      overflow-wrap: anywhere
+    }
+
     .umCreate,
     .umUser {
       padding: 12px;
@@ -2086,6 +2176,7 @@
       <div class="bar acts" style="margin:0">
         <a class="button" href="store.html" target="_blank" rel="noopener">เปิดหน้าร้าน</a>
         <button id="bHist">ประวัติรับ/เบิก</button>
+        <button id="bSiteMedia" type="button" hidden>จัดการรูปเว็บ</button>
         <button id="bUsers" type="button" hidden>จัดการผู้ใช้</button>
         <button id="bTheme" aria-label="สลับโหมดสว่าง/มืด"></button>
         <button class="pr" id="bAdd">เพิ่มสินค้า</button>
@@ -2283,6 +2374,13 @@
       </div>
     </div>
     <div class="row"><button id="userClose">ปิด</button></div>
+  </dialog>
+
+  <dialog id="dSiteMedia" style="width:min(1120px,calc(100vw - 24px));max-width:1120px;max-height:calc(100vh - 24px);overflow:auto">
+    <h2 style="margin:0">จัดการรูปภาพเว็บไซต์</h2>
+    <p class="note">เปลี่ยนรูปหมวดหมู่ หน้าเกี่ยวกับเรา โลโก้เว็บไซต์ และโลโก้พาร์ตเนอร์ รูปจะถูกย่อและบันทึกบนเซิร์ฟเวอร์</p>
+    <div id="siteMediaList"></div>
+    <div class="row"><button id="siteMediaClose" type="button">ปิด</button></div>
   </dialog>
 
   <dialog id="dUserPass" style="max-width:420px">
@@ -2584,7 +2682,7 @@
     const imgPut = a => Promise.all(a.map(([k, v]) => api('/images', { method: 'POST', body: JSON.stringify({ id: k, data: v }) })));
     const imgDel = a => api('/images/delete', { method: 'POST', body: JSON.stringify({ ids: a }) });
     const imgClear = () => api('/images/clear', { method: 'POST' });
-    function fileToData(file) {
+    function fileToData(file, format = 'image/jpeg') {
       return new Promise((res, rej) => {
         const u = URL.createObjectURL(file), im = new Image();
         im.onload = () => {
@@ -2593,9 +2691,9 @@
           const g = c.getContext('2d');
           g.imageSmoothingEnabled = true;
           g.imageSmoothingQuality = 'high';
-          g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+          if (format === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height) }
           g.drawImage(im, 0, 0, c.width, c.height);
-          URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.92))
+          URL.revokeObjectURL(u); res(c.toDataURL(format, 0.92))
         };
         im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('img')) }; im.src = u
       })
@@ -3092,6 +3190,113 @@
       ${summary ? `<div class="sub">${esc(summary)}</div>` : ''}<div class="sub">${esc(fdt(a.created_at))}</div></li>`
       }).join('') || '<li class="sub">ยังไม่มีประวัติการจัดการบัญชี</li>'
     }
+    let siteMediaItems = [];
+    function renderSiteMedia() {
+      const container = $('siteMediaList');
+      container.replaceChildren();
+      const previewVersion = Date.now();
+      let section = '';
+      let grid = null;
+      for (const media of siteMediaItems) {
+        if (media.section !== section) {
+          section = media.section;
+          const group = document.createElement('section');
+          group.className = 'siteMediaGroup';
+          const heading = document.createElement('h3');
+          heading.textContent = section;
+          grid = document.createElement('div');
+          grid.className = 'siteMediaGrid';
+          group.append(heading, grid);
+          container.append(group);
+        }
+        const card = document.createElement('article');
+        card.className = 'siteMediaCard';
+        const heading = document.createElement('h4');
+        heading.textContent = media.label;
+        const preview = document.createElement('div');
+        preview.className = 'siteMediaPreview';
+        const image = document.createElement('img');
+        image.className = media.section === 'ภาพหมวดหมู่' || media.section === 'หน้าเกี่ยวกับเรา' ? 'siteMediaCover' : '';
+        image.src = media.hasCustom
+          ? `/api/storefront/media/${encodeURIComponent(media.slot)}?v=${previewVersion}`
+          : media.src;
+        image.alt = media.label;
+        image.loading = 'lazy';
+        preview.append(image);
+        const actions = document.createElement('div');
+        actions.className = 'siteMediaActions';
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/jpeg,image/png,image/webp';
+        input.id = `siteMediaFile-${media.slot}`;
+        input.setAttribute('aria-label', `เลือกรูปใหม่สำหรับ ${media.label}`);
+        const choose = document.createElement('label');
+        choose.className = 'pr';
+        choose.htmlFor = input.id;
+        choose.textContent = 'เปลี่ยนรูป';
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.textContent = 'คืนรูปเดิม';
+        reset.hidden = !media.hasCustom;
+        const status = document.createElement('p');
+        status.className = 'siteMediaStatus note';
+        status.setAttribute('role', 'status');
+        status.textContent = media.hasCustom ? `ใช้รูปที่กำหนดเอง${media.updatedBy ? ` · ${media.updatedBy}` : ''}` : 'ใช้รูปตั้งต้นของเว็บไซต์';
+        actions.append(input, choose, reset);
+        card.append(heading, preview, actions, status);
+        grid.append(card);
+        input.addEventListener('change', async () => {
+          const file = input.files[0];
+          input.value = '';
+          if (!file) return;
+          input.disabled = true;
+          reset.disabled = true;
+          status.textContent = 'กำลังปรับขนาดและบันทึกรูป…';
+          try {
+            const data = await fileToData(file, 'image/webp');
+            await api(`/admin/storefront-media/${encodeURIComponent(media.slot)}`, {
+              method: 'PUT',
+              body: JSON.stringify({ data })
+            });
+            media.hasCustom = true;
+            image.src = `/api/storefront/media/${encodeURIComponent(media.slot)}?v=${Date.now()}`;
+            reset.hidden = false;
+            status.textContent = 'บันทึกรูปใหม่แล้ว';
+          } catch (error) {
+            status.textContent = error.message === 'auth'
+              ? 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่'
+              : `บันทึกรูปไม่สำเร็จ: ${error.message}`;
+          } finally {
+            input.disabled = false;
+            reset.disabled = false;
+          }
+        });
+        reset.addEventListener('click', async () => {
+          reset.disabled = true;
+          input.disabled = true;
+          status.textContent = 'กำลังคืนรูปตั้งต้น…';
+          try {
+            await api(`/admin/storefront-media/${encodeURIComponent(media.slot)}`, { method: 'DELETE' });
+            media.hasCustom = false;
+            image.src = media.src;
+            reset.hidden = true;
+            status.textContent = 'คืนรูปตั้งต้นแล้ว';
+          } catch (error) {
+            status.textContent = error.message === 'auth'
+              ? 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่'
+              : `คืนรูปไม่สำเร็จ: ${error.message}`;
+          } finally {
+            input.disabled = false;
+            reset.disabled = false;
+          }
+        });
+      }
+    }
+    async function refreshSiteMedia() {
+      const data = await api('/admin/storefront-media');
+      siteMediaItems = Array.isArray(data.items) ? data.items : [];
+      renderSiteMedia();
+    }
     async function refreshUserManagement() {
       const data = await api('/users');
       managedUsers = data.users; userAudit = data.audit; renderUserManagement()
@@ -3123,6 +3328,11 @@
       try { await refreshUserManagement(); $('dUsers').showModal() }
       catch (x) { if (x.message !== 'auth') toast(x.message, 1) }
     };
+    $('bSiteMedia').onclick = async () => {
+      try { await refreshSiteMedia(); $('dSiteMedia').showModal() }
+      catch (error) { if (error.message !== 'auth') toast('โหลดรายการรูปเว็บไซต์ไม่สำเร็จ: ' + error.message, 1) }
+    };
+    $('siteMediaClose').onclick = () => $('dSiteMedia').close();
     $('userClose').onclick = () => $('dUsers').close();
     $('userAddForm').onsubmit = async e => {
       e.preventDefault(); $('umError').textContent = '';
@@ -3182,6 +3392,7 @@
         }
         const me = await api('/me'); ME = me.name; ME_ID = me.id; ME_ROLE = me.role;
         $('who').textContent = me.name; $('bUsers').hidden = ME_ROLE !== 'super_admin';
+        $('bSiteMedia').hidden = ME_ROLE !== 'super_admin';
         $('publishOption').hidden = ME_ROLE !== 'super_admin'; db = true; await pull(true); openLinkedProduct();
         if (!pollOn) { pollOn = true; setInterval(poll, 30000) }
       }
