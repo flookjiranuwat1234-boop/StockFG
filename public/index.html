@@ -2888,6 +2888,10 @@
         sku: v('sku'), name: v('name'), cat: v('cat'), description: v('description').slice(0, 1000), qty: parseInt(v('qty')), unit: v('unit') || 'ชิ้น', min: parseInt(v('min')) || 0, loc: v('loc'),
         published: ME_ROLE === 'super_admin' ? $('published').checked : !!(existing && existing.published)
       };
+      
+
+
+
       try {
         const cur = editId ? items.find(x => x.id === editId) : null;
         if (editId && !cur) { $('dForm').close(); toast('ไม่พบสินค้านี้แล้ว (อาจถูกลบจากอีกแท็บ)', 1); busy = false; $('fSave').disabled = false; return }
@@ -2920,7 +2924,7 @@
         const request = (async () => {
           try {
             let changed = false;
-            for (let offset = 0; offset < need.length; offset += 500) {
+            for (let offset = 0; offset < need.length; offset += 500) {  
               const batch = need.slice(offset, offset + 500);
               const loaded = await api('/images/get', { method: 'POST', body: JSON.stringify({ ids: batch }) });
               Object.entries(loaded).forEach(([id, data]) => {
@@ -2981,7 +2985,7 @@
     function thumb(i) {
       return `<button class="th" data-gal="${esc(i.id)}" aria-label="ดูรูปทั้งหมดของ ${esc(i.name)}">${thumbInner(i)}</button>`
     }
-    function thumbInner(i) {
+    function thumbInner(i) {+
       const ids = i.imgs || [], first = ids.find(k => imgCache.has(k));
       const image = first
         ? `<img src="${esc(imgCache.get(first))}" alt="" loading="lazy" decoding="async" width="52" height="52">`
